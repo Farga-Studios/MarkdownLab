@@ -15,7 +15,7 @@ Usa + para una pestaña nueva y × para cerrarla. El asterisco indica cambios. A
 La barra de formato aplica encabezados, negrita, cursiva, tachado, listas, tareas, citas, código, enlaces, imágenes y tablas. Enter continúa una lista y Enter en un elemento vacío la termina. Ctrl+B e Ctrl+I aplican formato. Alt+flechas mueve una línea. Ctrl+F busca y Ctrl+H reemplaza todas las coincidencias. Inserta imágenes mediante URL o archivo local; mantén las rutas relativas al mover documentos. Arrastra imágenes al editor para insertar referencias.
 
 ## Preferencias y recuperación
-Herramientas > Configuración permite elegir tema, ajuste de línea, idioma del corrector, restauración de pestañas y guardado. Por defecto se crean copias de recuperación cada 30 segundos; el autoguardado de originales está desactivado. El autoguardado opcional solo afecta archivos con nombre. Las copias están en %LOCALAPPDATA%\MarkdownLab\Workspace y no sustituyen una copia de seguridad externa.
+Herramientas > Preferencias permite elegir tema, ajuste de línea, idioma del corrector, restauración de pestañas y guardado. Por defecto se crean copias de recuperación cada 30 segundos; el autoguardado de originales está desactivado. El autoguardado opcional solo afecta archivos con nombre. Las copias están en %LOCALAPPDATA%\MarkdownLab\Workspace y no sustituyen una copia de seguridad externa.
 
 ## Corrector y exportación
 Activa el corrector desde Ver o Configuración. Las sugerencias aparecen en el menú contextual; depende de los diccionarios instalados en Windows. El análisis tiene límites de tamaño y no reconoce toda la sintaxis Markdown. Archivo > Exportar HTML o PDF guarda una representación del documento. Comprueba el resultado, especialmente imágenes externas y documentos largos.
@@ -30,4 +30,4 @@ MarkdownLab usa una sola instancia por usuario y sesión. Si ya está abierto, l
 Ayuda > Buscar actualizaciones consulta la última release estable de GitHub. La comprobación al iniciar se puede desactivar en General. En instalaciones normales descarga el instalador previa confirmación y comprueba su SHA-256 publicado por GitHub; guarda los documentos antes de ejecutarlo. En modo portátil abre la página de descarga para actualizar manualmente.
 
 ## Idioma de la interfaz
-Desde la 1.7.0, en Herramientas > Configuración > General, selecciona Español o English. El idioma del corrector se configura por separado en Editor.
+Desde la 1.7.0, en Herramientas > Preferencias > General, selecciona Español o English. El idioma del corrector se configura por separado en Editor.

@@ -14,7 +14,7 @@ Ctrl+S saves, Ctrl+Shift+S saves as, Ctrl+W closes the tab, Ctrl+F finds and Ctr
 
 ## Settings and recovery
 
-Tools > Settings > General controls the interface language, startup update checks and tab restoration. Appearance controls theme. Editor controls word wrap and spelling language independently. Saving controls recovery intervals and optional autosave. Autosave only affects named files and is disabled by default. Windows dictionary availability varies. Right-click a spelling error for suggestions. Recovery data lives in %LOCALAPPDATA%\MarkdownLab\Workspace. Back up important files separately.
+Tools > Preferences > General controls the interface language, startup update checks and tab restoration. Appearance controls theme. Editor controls word wrap and spelling language independently. Saving controls recovery intervals and optional autosave. Autosave only affects named files and is disabled by default. Windows dictionary availability varies. Right-click a spelling error for suggestions. Recovery data lives in %LOCALAPPDATA%\MarkdownLab\Workspace. Back up important files separately.
 
 ## Updates
 
