@@ -8,9 +8,13 @@ Lector y editor Markdown ligero y moderno para Windows. Desarrollado por **Farga
 
 ![MIT](https://img.shields.io/badge/license-MIT-blue) ![Windows](https://img.shields.io/badge/Windows-x64-blue) ![Build](https://github.com/Farga-Studios/MarkdownLab/actions/workflows/windows.yml/badge.svg)
 
+## Windows x64 · 1.8.0
+
+Menús integrados en la barra de título, preferencias y desplazamiento adaptados al tema, y nombres legibles en archivos recientes. Comparte Design System 1.0 y la identidad oficial de Farga Studios. El actualizador sigue en 0.3.0. [1.8.0](docs/RELEASE-v1.8.0.md)
+
 ## Descargas
 
-Instalador y ZIP portátil para Windows x64 en GitHub Releases. Requiere WebView2 Runtime; incluye .NET. La interfaz bilingüe se incorpora en 1.7.0; la última versión publicada puede ser anterior.
+Instalador y ZIP portátil para Windows x64 en GitHub Releases. Requiere WebView2 Runtime; incluye .NET.
 
 ## Características
 
@@ -37,3 +41,5 @@ El instalador utiliza Inno Setup.
 ## Licencia
 
 [MIT](LICENSE). WPF, AvalonEdit, Markdig y WebView2. Abre documentos de fuentes fiables.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="MarkdownLab/Assets/Farga-blanco.png"><img alt="Farga Studios" src="MarkdownLab/Assets/Farga-negro.png" width="84"></picture>

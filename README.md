@@ -8,9 +8,13 @@ A lightweight, modern Markdown reader and editor for Windows. Developed by **Far
 
 ![MIT](https://img.shields.io/badge/license-MIT-blue) ![Windows](https://img.shields.io/badge/Windows-x64-blue) ![Build](https://github.com/Farga-Studios/MarkdownLab/actions/workflows/windows.yml/badge.svg)
 
+## Windows x64 · 1.8.0
+
+Menus share the title bar. Preferences and scrollbars follow the theme, and recent files show readable names. Uses Design System 1.0 and official Farga Studios branding. The updater remains at 0.3.0. [1.8.0](docs/RELEASE-v1.8.0.md)
+
 ## Download
 
-Visit [GitHub Releases](https://github.com/Farga-Studios/MarkdownLab/releases/latest) for the Windows x64 installer or portable ZIP. Microsoft Edge WebView2 Runtime is required; .NET is bundled. The English interface is introduced in 1.7.0; the current public release may be older.
+Visit [GitHub Releases](https://github.com/Farga-Studios/MarkdownLab/releases/latest) for the Windows x64 installer or portable ZIP. Microsoft Edge WebView2 Runtime is required; .NET is bundled.
 
 ## Features
 
@@ -38,3 +42,5 @@ The installer uses Inno Setup. CI builds both packages.
 ## License
 
 [MIT](LICENSE). Built with WPF, AvalonEdit, Markdig and WebView2. Only open documents from trusted sources; raw HTML is disabled in preview.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="MarkdownLab/Assets/Farga-blanco.png"><img alt="Farga Studios" src="MarkdownLab/Assets/Farga-negro.png" width="84"></picture>

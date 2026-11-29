@@ -77,5 +77,5 @@ public partial class MainWindow
             }
         }
     }
-    private void WelcomeRecent_Click(object sender,MouseButtonEventArgs e){if(WelcomeRecent.SelectedItem is string path)LoadFile(path);}
+    private void WelcomeRecent_Click(object sender,MouseButtonEventArgs e){if(WelcomeRecent.SelectedItem is RecentFile file)LoadFile(file.Path);}
 }

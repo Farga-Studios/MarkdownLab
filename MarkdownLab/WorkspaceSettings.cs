@@ -32,22 +32,32 @@ public partial class MainWindow
     private void Settings_Click(object sender,RoutedEventArgs e)
     {
         var panel=new StackPanel{Margin=new Thickness(20),Width=490};
+        var labelStyle = new Style(typeof(TextBlock));
+        labelStyle.Setters.Add(new Setter(TextBlock.ForegroundProperty, new DynamicResourceExtension("Ink")));
         var tabs=new TabControl{Background=(System.Windows.Media.Brush)Resources["Panel"],Foreground=(System.Windows.Media.Brush)Resources["Ink"],BorderBrush=(System.Windows.Media.Brush)Resources["Edge"]};
         panel.Children.Add(tabs);
-        StackPanel Page(string title){var p=new StackPanel{Margin=new Thickness(12)};tabs.Items.Add(new TabItem{Header=title,Content=p});return p;}
+        StackPanel Page(string title){var p=new StackPanel{Margin=new Thickness(12)};p.Resources[typeof(TextBlock)]=labelStyle;tabs.Items.Add(new TabItem{Header=title,Content=p});return p;}
         CheckBox Check(StackPanel p,string label,bool value){var c=new CheckBox{Content=label,IsChecked=value,Margin=new Thickness(0,7,0,7),Foreground=(System.Windows.Media.Brush)Resources["Ink"]};p.Children.Add(c);return c;}
         var general=Page(L.T("General"));general.Children.Add(new TextBlock{Text=L.T("Idioma de la interfaz")});var uiLanguage=new ComboBox{ItemsSource=new[]{"Español","English"},SelectedIndex=L.IsSpanish?0:1};general.Children.Add(uiLanguage);var updates=Check(general,L.T("Buscar actualizaciones al iniciar"),settings.CheckUpdatesOnStartup);var restore=Check(general,L.T("Restaurar pestañas al iniciar"),settings.RestoreTabs);
-        var appearance=Page(L.T("Apariencia"));var bright=Check(appearance,L.T("Tema claro"),light);
+        var appearance=Page(L.T("Apariencia"));appearance.Children.Add(new TextBlock { Text = L.T("Tema") });
+        var theme = new ComboBox { ItemsSource = new[] { L.T("Oscuro"), L.T("Claro") }, SelectedIndex = light ? 1 : 0 };
+        appearance.Children.Add(theme);
         var edit=Page("Editor");var wrap=Check(edit,L.T("Ajustar líneas al ancho"),Editor.WordWrap);var spell=Check(edit,L.T("Corrector ortográfico integrado"),settings.SpellEnabled);
         edit.Children.Add(new TextBlock{Text=L.T("Idioma del corrector")});var language=new ComboBox{ItemsSource=new[]{"es-ES","en-US","en-GB","ca-ES"},SelectedItem=settings.SpellLanguage};edit.Children.Add(language);
         var save=Page(L.T("Guardado"));var auto=Check(save,L.T("Guardar automáticamente archivos originales"),settings.AutoSave);var recovery=Check(save,L.T("Crear copias de recuperación"),settings.Recovery);
         save.Children.Add(new TextBlock{Text=L.T("Intervalo (segundos)")});var interval=new ComboBox{ItemsSource=new[]{15,30,60,300},SelectedItem=settings.Interval};save.Children.Add(interval);
-        var ok=new Button{Content=L.T("Guardar configuración"),IsDefault=true,Margin=new Thickness(0,12,0,0)};panel.Children.Add(ok);
-        var dialog=Dialog(L.T("Configuración"),panel);ok.Click+=(_,_)=>dialog.DialogResult=true;
+        var footer = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0,12,0,0) };
+        var cancel = new Button { Content = L.T("Cancelar"), IsCancel = true };
+        var ok = new Button { Content = L.T("Guardar"), Style = (Style)Resources["PrimaryAction"], IsDefault = true };
+        footer.Children.Add(cancel);
+        footer.Children.Add(ok);
+        panel.Children.Add(footer);
+        var dialog = Dialog(L.T("Preferencias"),panel);
+        ok.Click += (_,_) => dialog.DialogResult=true;
         if(dialog.ShowDialog()!=true)return;
         settings.UiLanguage=uiLanguage.SelectedIndex==0?"es":"en"; L.SetLanguage(settings.UiLanguage);L.Apply(System.Windows.Application.Current.Resources);foreach(var d in documents)d.Notify();Title=current==null?"MarkdownLab":"MarkdownLab — "+current.Label;RefreshPreview();
         settings.CheckUpdatesOnStartup=updates.IsChecked==true;settings.AutoSave=auto.IsChecked==true;settings.Recovery=recovery.IsChecked==true;settings.RestoreTabs=restore.IsChecked==true;settings.Interval=interval.SelectedItem is int n?n:30;
-        settings.SpellEnabled=spell.IsChecked==true;settings.SpellLanguage=language.SelectedItem as string??"es-ES";settings.Wrap=wrap.IsChecked==true;Editor.WordWrap=settings.Wrap;light=bright.IsChecked==true;SpellMenu.IsChecked=settings.SpellEnabled;
+        settings.SpellEnabled=spell.IsChecked==true;settings.SpellLanguage=language.SelectedItem as string??"es-ES";settings.Wrap=wrap.IsChecked==true;Editor.WordWrap=settings.Wrap;light=theme.SelectedIndex==1;SpellMenu.IsChecked=settings.SpellEnabled;
         workspaceTimer.Interval=TimeSpan.FromSeconds(settings.Interval);ApplyTheme();PersistAppearance();QueueSpelling();
         try{if(!settings.Recovery)File.Delete(Path.Combine(WorkspaceFolder,"recovery.json"));}catch(Exception ex){StatusText.Text=ex.Message;}
         WriteRecovery();

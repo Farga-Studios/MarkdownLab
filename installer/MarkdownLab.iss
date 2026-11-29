@@ -1,4 +1,7 @@
-#define AppVersion "1.7.0"
+#define AppVersion "1.8.0"
+#ifndef PublishDir
+  #define PublishDir "..\publish"
+#endif
 [Setup]
 AppId=Sealsworn.MarkdownLab
 AppName=MarkdownLab
@@ -11,7 +14,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\dist
-OutputBaseFilename=MarkdownLab-Setup-win-x64
+OutputBaseFilename=MarkdownLab-{#AppVersion}-win-x64-setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -30,7 +33,7 @@ english.AssociateMarkdown=Register MarkdownLab in Open with for Markdown files
 spanish.AssociateMarkdown=Registrar MarkdownLab en Abrir con para archivos Markdown
 [Files]
 Source: "installed.marker"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
 Name: "{group}\MarkdownLab"; Filename: "{app}\MarkdownLab.exe"
 Name: "{autodesktop}\MarkdownLab"; Filename: "{app}\MarkdownLab.exe"; Tasks: desktopicon
@@ -79,4 +82,19 @@ begin
   finally
     CloseHandle(Handle);
   end;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Id, Receipt: String;
+  I: Integer;
+begin
+  if CurStep <> ssDone then Exit;
+  Id := ExpandConstant('{param:RECOVERYID|}');
+  if Length(Id) <> 32 then Exit;
+  for I := 1 to Length(Id) do
+    if Pos(Id[I], '0123456789abcdef') = 0 then Exit;
+  Receipt := AddBackslash(ExtractFileDir(ExpandConstant('{srcexe}'))) + 'installer-' + Id + '.receipt';
+  if not SaveStringToFile(Receipt, 'completed:' + Id, False) then
+    Log('Unable to persist recovery completion receipt');
 end;

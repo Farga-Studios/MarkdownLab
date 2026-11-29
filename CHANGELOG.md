@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.0 · Aprobada para publicación / Approved for release
+
+- ES · Menús integrados en la barra de título, preferencias y desplazamiento adaptados al tema, y nombres legibles en archivos recientes. Comparte Design System 1.0 y la identidad oficial de Farga Studios. El actualizador sigue en 0.3.0.
+- EN · Menus share the title bar. Preferences and scrollbars follow the theme, and recent files show readable names. Uses Design System 1.0 and official Farga Studios branding. The updater remains at 0.3.0.
+
+- ES · Aceptación de Windows completada desde 1.7.3, incluida la restauración y la conservación de preferencias.
+- EN · Windows acceptance completed from 1.7.3, including rollback and preference retention.
+
 ## 1.7.0 — Internationalization (unreleased)
 
 - Spanish and English interface, persistent language preference and bilingual installer.

@@ -14,11 +14,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            8.0.x
+            10.0.x
       - name: Restore and audit
-        run: dotnet restore MarkdownLab/MarkdownLab.csproj -p:NuGetAudit=true -p:NuGetAuditMode=all -p:WarningsAsErrors=NU1903%3BNU1904
+        run: dotnet restore MarkdownLab/MarkdownLab.csproj --no-http-cache -p:NuGetAudit=true -p:NuGetAuditMode=all -p:WarningsAsErrors=NU1903%3BNU1904
       - name: Build
         run: dotnet build MarkdownLab/MarkdownLab.csproj -c Release --no-restore
+      - name: Test recovery integration
+        run: dotnet test tests/MarkdownLab.Update.Tests/MarkdownLab.Update.Tests.csproj -c Release -p:NuGetAudit=true -p:NuGetAuditMode=all -p:WarningsAsErrors=NU1903%3BNU1904
       - name: Test offline update signing
         shell: pwsh
         run: ./scripts/Test-UpdateSigning.ps1
@@ -29,7 +33,9 @@ jobs:
         run: |
           Copy-Item LICENSE,README.md,README.es.md,CHANGELOG.md,docs/MANUAL.es.md,docs/MANUAL.en.md publish/
           New-Item -ItemType Directory -Force dist
-          Compress-Archive -Path publish/* -DestinationPath dist/MarkdownLab-portable-win-x64.zip
+          [xml]$project = Get-Content MarkdownLab/MarkdownLab.csproj
+          $version = $project.Project.PropertyGroup.Version
+          Compress-Archive -Path publish/* -DestinationPath "dist/MarkdownLab-$version-win-x64.zip"
       - name: Build installer
         shell: pwsh
         run: |
@@ -45,7 +51,7 @@ jobs:
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid version' }
           $legacy = 'dist/MarkdownLab-Setup-win-x64.exe'
           $versioned = "dist/MarkdownLab-$version-win-x64-setup.exe"
-          Copy-Item $legacy $versioned
+          Copy-Item $versioned $legacy
           if ((Get-FileHash $legacy).Hash -ne (Get-FileHash $versioned).Hash) { throw 'Installer alias mismatch' }
           Get-ChildItem dist -File | ForEach-Object {
             (Get-FileHash $_.FullName -Algorithm SHA256).Hash + '  ' + $_.Name | Set-Content ($_.FullName + '.sha256')
