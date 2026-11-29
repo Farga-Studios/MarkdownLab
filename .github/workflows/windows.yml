@@ -33,7 +33,9 @@ jobs:
         run: |
           Copy-Item LICENSE,README.md,README.es.md,CHANGELOG.md,docs/MANUAL.es.md,docs/MANUAL.en.md publish/
           New-Item -ItemType Directory -Force dist
-          Compress-Archive -Path publish/* -DestinationPath dist/MarkdownLab-portable-win-x64.zip
+          [xml]$project = Get-Content MarkdownLab/MarkdownLab.csproj
+          $version = $project.Project.PropertyGroup.Version
+          Compress-Archive -Path publish/* -DestinationPath "dist/MarkdownLab-$version-win-x64.zip"
       - name: Build installer
         shell: pwsh
         run: |
@@ -49,7 +51,7 @@ jobs:
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid version' }
           $legacy = 'dist/MarkdownLab-Setup-win-x64.exe'
           $versioned = "dist/MarkdownLab-$version-win-x64-setup.exe"
-          Copy-Item $legacy $versioned
+          Copy-Item $versioned $legacy
           if ((Get-FileHash $legacy).Hash -ne (Get-FileHash $versioned).Hash) { throw 'Installer alias mismatch' }
           Get-ChildItem dist -File | ForEach-Object {
             (Get-FileHash $_.FullName -Algorithm SHA256).Hash + '  ' + $_.Name | Set-Content ($_.FullName + '.sha256')

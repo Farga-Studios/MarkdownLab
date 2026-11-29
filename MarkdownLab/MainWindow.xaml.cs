@@ -35,6 +35,7 @@ public partial class MainWindow : Window
     {
         L.Apply(System.Windows.Application.Current.Resources);
         InitializeComponent();
+        StateChanged += (_, _) => WindowSizeIcon.Data = Geometry.Parse(WindowState == WindowState.Maximized ? "M8,5 H19 V16 H16 M5,8 H16 V19 H5 Z" : "M5,5 H19 V19 H5 Z");
         InitSpelling();
         InitWorkspace();
         Loaded += async (_,_)=> { if(settings.CheckUpdatesOnStartup) await CheckUpdatesAsync(false); };
@@ -159,8 +160,8 @@ public partial class MainWindow : Window
         // NavigateToString is safe here: no active content or remote files are loaded.
         var baseHref = filePath is null ? "" : $"<base href=\"{new Uri(Path.GetDirectoryName(Path.GetFullPath(filePath))! + Path.DirectorySeparatorChar).AbsoluteUri}\" />";
         var css = light
-            ? "body{background:#fff;color:#252936}pre,code{background:#f0f2f5}blockquote{border-color:#bbc4d1}"
-            : "body{background:#1d202a;color:#e3e8f5}pre,code{background:#292e3b}blockquote{border-color:#58627b}a{color:#82bbff}";
+            ? "html{color-scheme:light}body{background:#fff;color:#202630}pre,code{background:#E9EDF2}blockquote{border-color:#bbc4d1}"
+            : "html{color-scheme:dark}body{background:#11151C;color:#E9EDF3}pre,code{background:#202630}blockquote{border-color:#58627b}a{color:#82bbff}";
         var document = $@"<!doctype html><html><head><meta http-equiv=""X-UA-Compatible"" content=""IE=edge""/><meta charset=""utf-8""/>{baseHref}<style>body{{font-family:Segoe UI,Arial,sans-serif;font-size:{Math.Round(16 * zoom)}px;line-height:1.65;margin:32px auto;padding:0 32px;max-width:900px;overflow-wrap:break-word}}img{{max-width:100%}}pre{{padding:12px;overflow:auto}}code{{padding:2px 4px}}table{{border-collapse:collapse;max-width:100%}}td,th{{border:1px solid #8791a3;padding:7px}}blockquote{{border-left:4px solid;padding-left:15px;margin-left:0}}hr{{opacity:.25}} .kw{{color:#6688df;font-weight:600}} .str{{color:#329b75}} .comment{{color:#8593a8;font-style:italic}}{css}</style></head><body>{html}</body></html>";
         lastHtml = document;
         if (ready) {
@@ -228,8 +229,10 @@ public partial class MainWindow : Window
     private void ApplyTheme()
     {
         ApplyMarkdownColors();
-        foreach (var (key, dark, bright) in new[] { ("Surface","#181B22","#FFFFFF"), ("Panel","#222630","#F0F3F8"), ("Ink","#E6EAF2","#202734"), ("Muted","#A4AFC1","#536175"), ("Edge","#383F4D","#CDD5E0"), ("Accent","#42669D","#A8C8F2") })
-            Resources[key] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? bright : dark));
+        Resources.MergedDictionaries[0] = new ResourceDictionary
+        {
+            Source = new Uri(light ? "/MarkdownLab;component/SuiteLight.xaml" : "/MarkdownLab;component/SuiteDark.xaml", UriKind.Relative)
+        };
         ApplyMode(); RefreshPreview();
     }
     private void ZoomIn_Click(object sender, RoutedEventArgs e) { zoom = Math.Min(2.5, zoom + .1); Editor.FontSize = 15 * zoom; RefreshPreview(); PersistAppearance(); }
@@ -326,6 +329,7 @@ public partial class MainWindow : Window
         var panel = new StackPanel { Margin = new Thickness(24), Width = 340 };
         panel.Children.Add(new Image { Source = Icon, Width = 64, Height = 64 });
         panel.Children.Add(new TextBlock { Text = "MarkdownLab", FontSize = 26, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, Margin = new Thickness(0,12,0,4) });
+        panel.Children.Add(new Image { Height = 54, Margin = new Thickness(0,6,0,4), Source = new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/MarkdownLab;component/Assets/Farga-" + (light ? "negro" : "blanco") + ".png")) });
         panel.Children.Add(new TextBlock { Text = $"{L.T("Versión")} {version}\n{L.T("Desarrollado por Farga Studios")}\n{L.T("Licencia MIT")}\n{L.T("Lector y editor Markdown para Windows")}", TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0,4,0,16) });
         var link = new Button { Content = L.T("Repositorio oficial · GitHub") };
         panel.Children.Add(link);
