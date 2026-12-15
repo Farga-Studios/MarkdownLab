@@ -27,8 +27,10 @@ jobs:
         shell: pwsh
         run: ./scripts/Test-UpdateSigning.ps1
       - name: Publish portable
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         run: dotnet publish MarkdownLab/MarkdownLab.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
       - name: Include documentation
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         run: |
           Copy-Item LICENSE,README.md,README.es.md,CHANGELOG.md,docs/MANUAL.es.md,docs/MANUAL.en.md publish/
@@ -37,6 +39,7 @@ jobs:
           $version = $project.Project.PropertyGroup.Version
           Compress-Archive -Path publish/* -DestinationPath "dist/MarkdownLab-$version-win-x64.zip"
       - name: Build installer
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
@@ -44,6 +47,7 @@ jobs:
           & $iscc installer/MarkdownLab.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Prepare versioned installer and checksums
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         run: |
           [xml]$project = Get-Content MarkdownLab/MarkdownLab.csproj
@@ -57,7 +61,9 @@ jobs:
             (Get-FileHash $_.FullName -Algorithm SHA256).Hash + '  ' + $_.Name | Set-Content ($_.FullName + '.sha256')
           }
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         with:
           name: MarkdownLab-win-x64
           path: dist/
           if-no-files-found: error
+          retention-days: 1
